@@ -1,0 +1,22 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'styles/cr_author_style.css' %}">
+</head>
+<body>
+    <form action="" method="post">
+        {% csrf_token %}
+        <label for="">Fullname</label>
+        <input type="text" name="fullname"><br>
+        <label for="">Username</label>
+        <input type="text" name="username"><br>
+        <label for="bio">Biography:</label>
+        <textarea name="bio" id="bio" placeholder="Write your biography here"></textarea><br>
+        <button type="submit">Save</button>
+    </form>
+</body>
+</html>

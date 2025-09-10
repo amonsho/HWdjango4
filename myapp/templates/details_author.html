@@ -1,0 +1,18 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'styles/details_author_style.css' %}">
+</head>
+<body>
+    <h1>Details Author</h1>
+    <h3>Fullname: {{author.fullname}} </h3>
+    <h3>Username: {{author.username}}</h3>
+    <h3>Biography: {{author.bio}}</h3>
+
+    <a href="{% url 'get' %}"><Button>Back</Button></a>
+</body>
+</html>

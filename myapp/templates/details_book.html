@@ -1,0 +1,17 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'styles/details_book_style.css' %}">
+</head>
+<body>
+    <h1>Details book</h1>
+    <h3>Title: {{book.title}}</h3>
+    <h3>Price: {{book.price}}</h3> <br>
+
+    <a href="{% url 'get' %}"><Button>Back</Button></a>
+</body>
+</html>

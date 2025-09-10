@@ -1,0 +1,42 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'styles/list_style.css' %}">
+</head>
+<body>
+    <h1>Class Author</h1>
+    <a href="{% url 'add_author' %}"><button>Add</button></a>
+    {% for author in authors %}
+    <div class="author">
+    <h2>Author id: {{author.id}}</h2>
+    <h2>Fullname: {{author.fullname}}</h2>
+    <h2>Username: {{author.username}}</h2>
+    <h2>Biography: {{author.bio}}</h2>
+
+    <a href="{% url 'deleteauthor' author.id %}"><button>Delete</button></a>
+    <a href="{% url 'updateauthor' author.id %}"><button>Update</button></a>
+    <a href="{% url 'authorid' author.id %}"><button>Details</button></a>
+    </div>
+    {% endfor %} 
+    
+    <br> <br> <br>
+    <h1>Class Book</h1>
+    <a href="{% url 'add_book' %}"><button>Add</button></a>
+    {% for book in books %}
+    <div class="book">
+    <h2>Author id: {{book.author_id}}</h2>
+    <h2>Book id: {{book.id}}</h2>
+    <h2>Title:{{book.title}}</h2>
+    <h2>Price: {{book.price}}</h2>
+
+    <a href="{% url 'deletebook' book.id %}"><button>Delete</button></a>
+    <a href="{% url 'updatebook' book.id %}"><button>Update</button></a>
+    <a href="{% url 'bookid' book.id %}"><button>Details</button></a>
+    </div>
+    {% endfor %}
+</body>
+</html>
